@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Agent Market design language: "the ledger".
+   Hairline rules instead of cards, square corners, editorial serif for statements, mono for every figure.
+   Teal is read from the Kaspa hackathon slides (not the official brand file). It is the only accent. */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0f0f0e;
+  --fg: #ecebe4;
+  --muted: #8f8d85;
+  --faint: #5f5d57;
+  --line: #262623;
+  --line2: #3a3a36;
+  --wash: #161614;
+  --accent: #70c7ba;
+  --accent-ink: #06120f;
+  --bad: #e0634d;
+  --warn: #d8a43f;
+}
+
+[data-theme="light"] {
+  --bg: #f3f1ea;
+  --fg: #1a1917;
+  --muted: #6a675e;
+  --faint: #99958a;
+  --line: #dad7cc;
+  --line2: #bfbbae;
+  --wash: #eae7de;
+  --accent: #1d8776;
+  --accent-ink: #ffffff;
+  --bad: #b5402d;
+  --warn: #8f6710;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-wash: var(--wash);
+  --color-accent: var(--accent);
+  --color-ink: var(--accent-ink);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+}
+
+html { scrollbar-gutter: stable; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.display { font-family: var(--font-display), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+.display em { font-style: normal; }
+.num { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[2px] bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn:not(:disabled):hover { filter: brightness(1.1); }
+  .btn-line {
+    @apply inline-flex items-center justify-center gap-2 rounded-[2px] border border-line2 px-4 py-2.5 text-sm font-medium text-fg transition active:translate-y-px disabled:opacity-45;
+  }
+  .btn-line:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+  .btn-bad {
+    @apply inline-flex items-center justify-center gap-2 rounded-[2px] border border-bad px-3 py-1.5 text-sm font-medium text-bad transition active:translate-y-px disabled:opacity-45;
+  }
+  .btn-bad:not(:disabled):hover { background: var(--bad); color: #fff; }
+  .link { @apply text-accent underline decoration-line2 underline-offset-4 transition hover:decoration-accent; }
+  .field {
+    @apply w-full border-0 border-b border-line2 bg-transparent px-0 py-2 text-[15px] text-fg outline-none transition placeholder:text-faint focus:border-accent;
+  }
+  select.field { @apply cursor-pointer; }
+  .area {
+    @apply w-full rounded-[2px] border border-line2 bg-transparent p-3 text-sm text-fg outline-none transition placeholder:text-faint focus:border-accent;
+  }
+  .label { @apply mb-0.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-muted; }
+  .rule { @apply border-t border-line; }
+  .skeleton { @apply animate-pulse rounded-[2px] bg-line; }
+  .row-hover { position: relative; transition: background 0.15s; }
+  .row-hover::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent);
+    transform: scaleY(0); transform-origin: center; transition: transform 0.15s;
+  }
+  .row-hover:hover { background: var(--wash); }
+  .row-hover:hover::before { transform: scaleY(1); }
+  .receipt {
+    border-top: 1px dashed var(--line2); border-bottom: 1px dashed var(--line2);
+  }
+}
+
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.ticker-track { animation: ticker 60s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .live-dot, .skeleton { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Logo variants: one per theme */
+.logo-light { display: none; }
+[data-theme="light"] .logo-light { display: block; }
+[data-theme="light"] .logo-dark { display: none; }
+
+/* Quiet scrollbars that follow the theme */
+* { scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
