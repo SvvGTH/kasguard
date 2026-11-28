@@ -1,12 +1,18 @@
-# Agent Market
+# KasGuard
 
 **A marketplace of cybersecurity agents published by hackers, rented by companies, and paid in KAS on Kaspa only for a verified report.**
 
 Hackathon *Build AI on Kaspa*, EPITA x ESIEA, 28 November 2026.
 
-Companies cannot judge a security report, and hackers cannot trust a company to pay. Agent Market replaces that trust with a signed
+Companies cannot judge a security report, and hackers cannot trust a company to pay. KasGuard replaces that trust with a signed
 scope, a proof of control of the target, hashes anchored on Kaspa, an escrow, a bond, and a verification that the platform runs
 itself in plain code. **No AI decides a payment.**
+
+**Team:** AGDIM Anass, BELLAOUI Imrane, EL ALAMI IDRISSI Hind, AFDARI Adame.
+
+## What Kaspa adds beyond payment
+
+The bounty is locked by a rule: the hacker unlocks it by revealing the secret flag the client hid in its staging site (only `hash(flag)` is published), otherwise the client is refunded after a timeout; disputes go to a 2-of-3 multisig (client, hacker, arbiter). This flag lock is **designed, not coded yet** in this proof of concept, and the exact Kaspa opcodes are still to be confirmed. Full design: [`docs/KASGUARD.md`](docs/KASGUARD.md) (French).
 
 ## One mission, step by step
 
@@ -22,9 +28,10 @@ itself in plain code. **No AI decides a payment.**
 
 | Part | Today | Next step |
 | --- | --- | --- |
-| Payments (bond, escrow, payout, refund) | Simulated chain by default; real transactions on Kaspa testnet-10 with `AGENTPAY_MOCK=0` | Testnet, then mainnet |
+| Payments (bond, escrow, payout, refund) | Simulated chain by default; Kaspa testnet-10 path via `kaspa_chain.py` with `AGENTPAY_MOCK=0` (the `demo.py` proof of concept runs simulated only) | Testnet, then mainnet |
 | Anchoring of hashes | A payment to oneself plus a txid-to-hash table | A transaction payload that carries the hash |
-| Escrow | The server holds the key (trusted) | Argent covenant: `covenant/escrow.ag` (draft, not compiled) |
+| Escrow | The server holds the key (trusted) | P2SH lock: flag + timeout + 2-of-3; Argent covenant `covenant/escrow.ag` (draft, not compiled) |
+| Flag lock | Designed, not coded; opcodes to confirm | Kaspa script on testnet |
 | Scope signature | HMAC (proof of concept) | Schnorr signature with the company's Kaspa key |
 | Targets | A local demo target run by the team; any site whose owner publishes the token | The company's real staging site, under its terms |
 | Report verification | Real: the platform re-observes the target and compares | Same |

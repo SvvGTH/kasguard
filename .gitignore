@@ -9,5 +9,5 @@ venv/
 *.key
 wallets*.json
 data/
-CLAUDE_CODE_PROMPT.md
+CLAUDE_CODE_PROMPT*.md
 *.pyc
