@@ -11,3 +11,4 @@ wallets*.json
 data/
 CLAUDE_CODE_PROMPT*.md
 *.pyc
+CLAUDE_CODE_PROMPT.md

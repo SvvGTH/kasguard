@@ -11,8 +11,8 @@ import { usePoll, wrap } from "./ui";
 function LogoMark({ priority }: { priority?: boolean }) {
   return (
     <>
-      <Image src="/logo-mark-dark.png" alt="" width={560} height={350} priority={priority} className="logo-dark h-8 w-auto" />
-      <Image src="/logo-mark-light.png" alt="" width={560} height={350} priority={priority} className="logo-light h-8 w-auto" />
+      <Image src="/logo-mark-dark.png" alt="" width={392} height={430} priority={priority} className="logo-dark h-9 w-auto" />
+      <Image src="/logo-mark-light.png" alt="" width={392} height={430} priority={priority} className="logo-light h-9 w-auto" />
     </>
   );
 }
@@ -75,7 +75,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 bg-bg">
       <div className={`${wrap} flex h-14 items-center gap-8`}>
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Agent Market">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="KasGuard">
           <LogoMark priority />
           <span className="display text-[1.35rem]">Kas<span className="text-accent">Guard</span></span>
         </Link>

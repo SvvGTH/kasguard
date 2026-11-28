@@ -1,5 +1,5 @@
 """
-The Agent Market engine: wallets, escrow and the life of a security mission.
+The KasGuard engine: wallets, escrow and the life of a security mission.
 
   1. bond     : the hacker locks a bond in escrow when publishing an agent
   2. scope    : the company signs the scope; its BLAKE2b-256 hash is anchored on Kaspa

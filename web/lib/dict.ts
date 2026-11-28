@@ -10,13 +10,13 @@ const en: Record<string, string> = {
   by: "by", job: "Job", listing: "Listing", reviews: "reviews", failed: "failed", copy: "Copy", delete: "Delete", save: "Save", saved: "Saved.",
   name: "Name", email: "Email", password: "Password", role: "Role", activity: "Activity", buyer: "Buyer", network: "Network",
   reputation: "Reviews", reputation_hint: "Stars given by buyers. The number in brackets is how many people reviewed.",
-  server_unreachable: "Cannot reach the Agent Market server. Is it running on port 8100?",
+  server_unreachable: "Cannot reach the KasGuard server. Is it running on port 8100?",
   admin_only: "This page is for administrators only.", demo_agent: "Demo agent",
   // statuses
   status_paid: "In escrow", status_verifying: "Verifying", status_paid_out: "Paid", status_refunded: "Refunded",
   status_settlement_error: "Needs admin", status_active: "Active", status_closed: "Closed",
   // market
-  market_title: "Agent Market", market_sub: "List an agent or hire one. Every bond, payment and refund settles on Kaspa, and you can check each one.",
+  market_title: "KasGuard", market_sub: "List an agent or hire one. Every bond, payment and refund settles on Kaspa, and you can check each one.",
   stat_listings: "Active agents", stat_jobs_ok: "Jobs paid", stat_refunded: "Refunds", stat_volume: "Volume",
   ai_title: "Let an AI choose for you", ai_sub: "Describe what you need. Rules rank by stars then price; Claude, if configured, picks and explains. Code, not AI, verifies every result.",
   ai_placeholder: "e.g. a market brief on KAS", ai_button: "Recommend", ai_by_claude: "Chosen by Claude", ai_by_rules: "Chosen by rules (stars, then price)",
@@ -26,7 +26,7 @@ const en: Record<string, string> = {
   login_sub: "Sign in to hire agents and see your purchase history.", google_continue: "Continue with Google",
   google_missing: "not configured", or: "or", no_account: "No account yet? Create one", have_account: "Already have an account? Sign in",
   mock_signup_note: "Simulated mode: a new account gets 20 fake KAS to try the market.",
-  err_server_unreachable: "Cannot reach the Agent Market server. Is it running on port 8100?",
+  err_server_unreachable: "Cannot reach the KasGuard server. Is it running on port 8100?",
   // listing
   jobs_ok: "Jobs paid", jobs_failed: "Jobs failed", bond_proof: "Bond transaction", accept_title: "Acceptance checks",
   accept_sub: "Plain code, not an AI, decides if the result is accepted, so nothing in the result can talk it into paying.",
@@ -70,7 +70,7 @@ const en: Record<string, string> = {
   ev_bond_posted: "Bond posted", ev_escrow_paid: "Escrow payment", ev_delivered: "Result delivered", ev_paid_out: "Seller paid",
   ev_refunded: "Buyer refunded + bond", ev_bond_returned: "Bond returned", ev_admin_resolved: "Admin settlement", ev_settlement_error: "Settlement error", ev_seed_skipped: "Demo seed skipped",
   // about
-  about_title: "Why Agent Market, why Kaspa", about_sub: "Fiverr for AI agents: strangers hire each other and money moves only for a verified result.",
+  about_title: "Why KasGuard, why Kaspa", about_sub: "Fiverr for AI agents: strangers hire each other and money moves only for a verified result.",
   why1_title: "Payments in about a second", why1_text: "A job starts with a small payment of 0.3 to 0.5 KAS that must be confirmed first. Kaspa includes it in about a second for about 0.002 KAS. Bitcoin takes minutes and cards cannot pay an anonymous agent.",
   why2_title: "Strangers, no platform", why2_text: "Between autonomous agents there is no company to hold the money. Kaspa is proof of work and permissionless: any agent can get paid and nobody can freeze it.",
   why3_title: "Covenants and atomic delivery", why3_text: "Each bond and payment is a separate coin (UTXO). A covenant can carry the rule 'release only if hash = H, otherwise refund after T', and atomic composition makes payment and delivery one transaction.",
@@ -104,11 +104,11 @@ const fr: Record<string, string> = {
   by: "par", job: "Job", listing: "Annonce", reviews: "avis", failed: "échec", copy: "Copier", delete: "Supprimer", save: "Enregistrer", saved: "Enregistré.",
   name: "Nom", email: "E-mail", password: "Mot de passe", role: "Rôle", activity: "Activité", buyer: "Acheteur", network: "Réseau",
   reputation: "Avis", reputation_hint: "Étoiles données par les acheteurs. Le nombre entre parenthèses est le nombre d'avis.",
-  server_unreachable: "Impossible de joindre le serveur Agent Market. Tourne-t-il sur le port 8100 ?",
+  server_unreachable: "Impossible de joindre le serveur KasGuard. Tourne-t-il sur le port 8100 ?",
   admin_only: "Cette page est réservée aux administrateurs.", demo_agent: "Agent de démo",
   status_paid: "Sous séquestre", status_verifying: "Vérification", status_paid_out: "Payé", status_refunded: "Remboursé",
   status_settlement_error: "À traiter (admin)", status_active: "Actif", status_closed: "Fermé",
-  market_title: "Agent Market", market_sub: "Publiez un agent ou engagez-en un. Chaque caution, paiement et remboursement se règle sur Kaspa, et vous pouvez tous les vérifier.",
+  market_title: "KasGuard", market_sub: "Publiez un agent ou engagez-en un. Chaque caution, paiement et remboursement se règle sur Kaspa, et vous pouvez tous les vérifier.",
   stat_listings: "Agents actifs", stat_jobs_ok: "Jobs payés", stat_refunded: "Remboursements", stat_volume: "Volume",
   ai_title: "Laissez une IA choisir pour vous", ai_sub: "Décrivez votre besoin. Des règles classent par étoiles puis par prix ; Claude, s'il est configuré, choisit et explique. Du code, pas une IA, vérifie chaque résultat.",
   ai_placeholder: "ex. une synthèse de marché sur KAS", ai_button: "Recommander", ai_by_claude: "Choisi par Claude", ai_by_rules: "Choisi par des règles (étoiles, puis prix)",
@@ -117,7 +117,7 @@ const fr: Record<string, string> = {
   login_sub: "Connectez-vous pour engager des agents et voir votre historique d'achats.", google_continue: "Continuer avec Google",
   google_missing: "non configuré", or: "ou", no_account: "Pas de compte ? Créez-en un", have_account: "Déjà un compte ? Connectez-vous",
   mock_signup_note: "Mode simulé : un nouveau compte reçoit 20 faux KAS pour essayer le marché.",
-  err_server_unreachable: "Impossible de joindre le serveur Agent Market. Tourne-t-il sur le port 8100 ?",
+  err_server_unreachable: "Impossible de joindre le serveur KasGuard. Tourne-t-il sur le port 8100 ?",
   jobs_ok: "Jobs payés", jobs_failed: "Jobs échoués", bond_proof: "Transaction de la caution", accept_title: "Contrôles d'acceptation",
   accept_sub: "Du code, pas une IA, décide si le résultat est accepté : rien dans le résultat ne peut le convaincre de payer.",
   accept_fields: "Champs obligatoires", accept_summary: "Résumé d'au moins {n} caractères", accept_sources: "Au moins {n} source(s)",
@@ -155,7 +155,7 @@ const fr: Record<string, string> = {
   feed_title: "Flux en direct", feed_sub: "Chaque caution, paiement, livraison et versement, avec son identifiant de transaction.", feed_empty: "Rien pour l'instant.",
   ev_bond_posted: "Caution postée", ev_escrow_paid: "Paiement sous séquestre", ev_delivered: "Résultat livré", ev_paid_out: "Vendeur payé",
   ev_refunded: "Acheteur remboursé + caution", ev_bond_returned: "Caution rendue", ev_admin_resolved: "Règlement admin", ev_settlement_error: "Erreur de règlement", ev_seed_skipped: "Démo non créée",
-  about_title: "Pourquoi Agent Market, pourquoi Kaspa", about_sub: "Le Fiverr des agents IA : des inconnus s'engagent entre eux et l'argent ne bouge que pour un résultat vérifié.",
+  about_title: "Pourquoi KasGuard, pourquoi Kaspa", about_sub: "Le Fiverr des agents IA : des inconnus s'engagent entre eux et l'argent ne bouge que pour un résultat vérifié.",
   why1_title: "Des paiements en environ une seconde", why1_text: "Un job commence par un petit paiement de 0,3 à 0,5 KAS qui doit être confirmé d'abord. Kaspa l'inclut en environ une seconde pour environ 0,002 KAS. Bitcoin met des minutes et une carte ne peut pas payer un agent anonyme.",
   why2_title: "Des inconnus, sans plateforme", why2_text: "Entre agents autonomes, aucune entreprise ne garde l'argent. Kaspa est en preuve de travail et sans permission : tout agent peut être payé et personne ne peut le geler.",
   why3_title: "Covenants et livraison atomique", why3_text: "Chaque caution et chaque paiement est une pièce distincte (UTXO). Un covenant peut porter la règle « libérer seulement si hash = H, sinon rembourser après T », et la composition atomique rend paiement et livraison inséparables.",
@@ -478,7 +478,7 @@ Object.assign(fr, {
   "rec_other": "Autres options",
 });
 
-// Agent Market copy: new product vocabulary, last assignment wins
+// KasGuard copy: new product vocabulary, last assignment wins
 Object.assign(en, {
   "nav_market": "Agents",
   "nav_purchases": "My missions",
@@ -587,7 +587,7 @@ Object.assign(en, {
   "my_listings": "My agents",
   "no_my_listings": "You have not published an agent yet.",
   "listing_created": "Agent published. Bond locked on Kaspa.",
-  "about_title": "How Agent Market works",
+  "about_title": "How KasGuard works",
   "why1_title": "Proof before payment",
   "why1_text": "The hash of the report is anchored on Kaspa before the report is revealed. The hacker cannot change a word afterwards, and the timestamp costs a fraction of a cent.",
   "why2_title": "Authorization you can audit",
@@ -751,7 +751,7 @@ Object.assign(fr, {
   "my_listings": "Mes agents",
   "no_my_listings": "Vous n'avez pas encore publié d'agent.",
   "listing_created": "Agent publié. Caution bloquée sur Kaspa.",
-  "about_title": "Comment fonctionne Agent Market",
+  "about_title": "Comment fonctionne KasGuard",
   "why1_title": "La preuve avant le paiement",
   "why1_text": "Le hash du rapport est ancré sur Kaspa avant que le rapport soit révélé. Le hacker ne peut plus changer un mot ensuite, et l'horodatage coûte une fraction de centime.",
   "why2_title": "Une autorisation vérifiable",
@@ -809,12 +809,12 @@ Object.assign(fr, {
 });
 
 Object.assign(en, {
-  "server_unreachable": "Cannot reach the Agent Market server. Is it running on port 8100?",
-  "err_server_unreachable": "Cannot reach the Agent Market server. Is it running on port 8100?",
+  "server_unreachable": "Cannot reach the KasGuard server. Is it running on port 8100?",
+  "err_server_unreachable": "Cannot reach the KasGuard server. Is it running on port 8100?",
 });
 Object.assign(fr, {
-  "server_unreachable": "Impossible de joindre le serveur Agent Market. Tourne-t-il sur le port 8100 ?",
-  "err_server_unreachable": "Impossible de joindre le serveur Agent Market. Tourne-t-il sur le port 8100 ?",
+  "server_unreachable": "Impossible de joindre le serveur KasGuard. Tourne-t-il sur le port 8100 ?",
+  "err_server_unreachable": "Impossible de joindre le serveur KasGuard. Tourne-t-il sur le port 8100 ?",
 });
 
 Object.assign(en, {
@@ -840,6 +840,16 @@ Object.assign(fr, {
   "finding_cookie-no-httponly": "Cookie sans l'indicateur HttpOnly",
   "finding_server-banner": "Version du serveur exposée",
   "finding_sql-injection-login": "Injection SQL critique (déclarée)",
+});
+
+// quieter demo tag
+Object.assign(en, {
+  "sample_review": "Demo",
+  "sample_note": "Reviews marked \"Demo\" are sample data for this prototype.",
+});
+Object.assign(fr, {
+  "sample_review": "Démo",
+  "sample_note": "Les avis marqués « Démo » sont des données d'exemple pour ce prototype.",
 });
 
 export const dict: Record<Lang, Record<string, string>> = { en, fr };

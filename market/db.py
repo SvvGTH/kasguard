@@ -1,4 +1,4 @@
-"""SQLite storage for Agent Market. One connection, used only from the asyncio thread."""
+"""SQLite storage for KasGuard. One connection, used only from the asyncio thread."""
 import json
 import sqlite3
 import time
@@ -45,7 +45,7 @@ if "sample_name" not in _review_cols:
 _job_cols = [r["name"] for r in conn.execute("PRAGMA table_info(jobs)")]
 for _col in ("target", "scope_json", "scope_digest", "anchor_tx", "commit_tx", "signature"):
     if _col not in _job_cols:
-        conn.execute(f"ALTER TABLE jobs ADD COLUMN {_col} TEXT")        # Agent Market mission fields (older databases)
+        conn.execute(f"ALTER TABLE jobs ADD COLUMN {_col} TEXT")        # KasGuard mission fields (older databases)
 if "tests_json" not in [r["name"] for r in conn.execute("PRAGMA table_info(listings)")]:
     conn.execute("ALTER TABLE listings ADD COLUMN tests_json TEXT")
 if "agent_url" not in [r["name"] for r in conn.execute("PRAGMA table_info(listings)")]:

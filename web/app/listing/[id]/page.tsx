@@ -79,7 +79,7 @@ export default function ListingPage() {
                 <article key={r.id} className="border-b border-line py-5 first:pt-0">
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                     <Rating value={r.rating} /><span className="text-sm font-medium">{r.buyer_name}</span>
-                    {r.is_sample ? <span className="eyebrow !text-warn" title={t("sample_hint")}>{t("sample_review")}</span> : <span className="eyebrow !text-accent" title={t("verified_hint")}>✓ {t("verified_purchase")}</span>}
+                    {r.is_sample ? <span className="eyebrow !text-faint" title={t("sample_hint")}>{t("sample_review")}</span> : <span className="eyebrow !text-accent" title={t("verified_hint")}>✓ {t("verified_purchase")}</span>}
                     <span className="num text-xs text-faint">{fmtDate(r.created, lang)}</span>
                   </div>
                   {r.comment && <p className="mt-2 max-w-2xl">{r.comment}</p>}

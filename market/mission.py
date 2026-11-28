@@ -1,7 +1,7 @@
 """
-Agent Market mission pipeline: what a security mission is allowed to do and how its report is verified.
+KasGuard mission pipeline: what a security mission is allowed to do and how its report is verified.
 
-Reuses the logic of the Agent Market proof of concept (kasguard/): signed scope, ownership token, passive
+Reuses the logic of the KasGuard proof of concept (kasguard/): signed scope, ownership token, passive
 header analysis, commit-reveal hash. Everything here is passive: ONE HTTP GET of the target's own pages,
 and only for targets whose owner proved control.
 """

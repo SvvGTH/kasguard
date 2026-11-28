@@ -8,7 +8,7 @@ Companies cannot judge a security report, and hackers cannot trust a company to 
 scope, a proof of control of the target, hashes anchored on Kaspa, an escrow, a bond, and a verification that the platform runs
 itself in plain code. **No AI decides a payment.**
 
-**Team:** AGDIM Anass, BELLAOUI Imrane, EL ALAMI IDRISSI Hind, AFDARI Adame.
+**Team:** AGDIM Anass, BELLAOUI Imrane, EL ALAMI IDRISSI Hind, AFDARI Adame. Live demo steps: [`DEMO.md`](DEMO.md).
 
 ## What Kaspa adds beyond payment
 
@@ -28,7 +28,7 @@ The bounty is locked by a rule: the hacker unlocks it by revealing the secret fl
 
 | Part | Today | Next step |
 | --- | --- | --- |
-| Payments (bond, escrow, payout, refund) | Simulated chain by default; Kaspa testnet-10 path via `kaspa_chain.py` with `AGENTPAY_MOCK=0` (the `demo.py` proof of concept runs simulated only) | Testnet, then mainnet |
+| Payments (bond, escrow, payout, refund) | Simulated chain by default; real transactions on Kaspa testnet-10 with `AGENTPAY_MOCK=0` | Testnet, then mainnet |
 | Anchoring of hashes | A payment to oneself plus a txid-to-hash table | A transaction payload that carries the hash |
 | Escrow | The server holds the key (trusted) | P2SH lock: flag + timeout + 2-of-3; Argent covenant `covenant/escrow.ag` (draft, not compiled) |
 | Flag lock | Designed, not coded; opcodes to confirm | Kaspa script on testnet |

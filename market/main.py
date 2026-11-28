@@ -1,5 +1,5 @@
 """
-Agent Market API.      uvicorn market.main:app --port 8100        (run from the agentpay folder)
+KasGuard API.      uvicorn market.main:app --port 8100        (run from the agentpay folder)
 Interactive docs:      http://127.0.0.1:8100/docs
 """
 import asyncio
@@ -150,7 +150,7 @@ async def lifespan(app: FastAPI):
     await engine.chain.close()
 
 
-app = FastAPI(title="Agent Market", lifespan=lifespan)
+app = FastAPI(title="KasGuard", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=FRONTEND_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 
 

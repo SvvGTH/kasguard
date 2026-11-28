@@ -1,6 +1,6 @@
 """
 The demo target: a small local web server run by the team ("Banque Démo - preprod"), deliberately misconfigured.
-Agent Market never tests a third-party site. This one serves the ownership tokens of the demo missions.
+KasGuard never tests a third-party site. This one serves the ownership tokens of the demo missions.
 """
 import threading
 from collections import deque
