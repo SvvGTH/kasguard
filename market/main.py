@@ -29,7 +29,7 @@ ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")     # demo default: cha
 EXPLORER_TX_URL = os.getenv("EXPLORER_TX_URL", "https://explorer-tn10.kaspa.org/txs/{tx}")  # check this link!
 FRONTEND_ORIGINS = os.getenv("FRONTEND_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
 
-# (kind, email, hacker, agent title, description, price KAS, category, review quality 0..1, number of sample reviews)
+# (kind, email, publisher, agent title, description, price KAS, category, review quality 0..1, number of sample reviews)
 DEMO_SELLERS = [
     ("honest", "seller.aegis@demo.local", "Aegis Security", "Aegis Header Audit", "Checks the HTTP security headers of your staging site and proves each finding.", 0.4, "Web headers", 0.95, 38),
     ("honest", "seller.alice@demo.local", "Alice", "Header Audit by Alice", "Passive audit of HSTS, CSP, X-Frame-Options and friends, with reproducible evidence.", 0.3, "Web headers", 0.9, 31),
@@ -444,7 +444,7 @@ async def job_detail(jid: int, user: dict = Depends(current_user)):
 
 @app.post("/api/jobs/{jid}/deliver")
 async def deliver(jid: int, b: ReportBody, user: dict = Depends(current_user)):
-    """A hacker without an agent URL submits the report by hand. The hash is anchored first, then verified."""
+    """A publisher without an agent URL submits the report by hand. The hash is anchored first, then verified."""
     j = db.one("SELECT * FROM jobs WHERE id=?", (jid,))
     l = db.one("SELECT * FROM listings WHERE id=?", (j["listing_id"],)) if j else None
     if not j or l["seller_id"] != user["id"]:

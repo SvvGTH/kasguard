@@ -1,5 +1,5 @@
 """
-An example EXTERNAL hacker agent. Run it anywhere the platform can reach:
+An example EXTERNAL publisher agent. Run it anywhere the platform can reach:
     uvicorn market.example_agent:app --port 9001
 then publish an agent with "Agent URL" = http://127.0.0.1:9001/work
 On every mission the platform POSTs {"job_id", "target", "tests", "scope", "scope_digest"} here and
@@ -12,7 +12,7 @@ from kasguard.scope import Scope
 
 from .mission import observe, run_audit
 
-app = FastAPI(title="Example hacker agent")
+app = FastAPI(title="Exampl'éditeur agent")
 
 
 @app.post("/work")

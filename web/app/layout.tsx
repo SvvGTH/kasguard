@@ -11,7 +11,7 @@ const mono = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin"], weight
 
 export const metadata: Metadata = {
   title: "KasGuard",
-  description: "Cybersecurity agents published by hackers, rented by companies, paid in KAS only for a verified report.",
+  description: "Cybersecurity agents published by security experts, rented by companies, paid in KAS only for a verified report.",
   openGraph: { title: "KasGuard", description: "Security agents paid on Kaspa, only for verified reports.", images: ["/logo-full.png"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

@@ -1,12 +1,12 @@
 """
 The KasGuard engine: wallets, escrow and the life of a security mission.
 
-  1. bond     : the hacker locks a bond in escrow when publishing an agent
+  1. bond     : the publisher locks a bond in escrow when publishing an agent
   2. scope    : the company signs the scope; its BLAKE2b-256 hash is anchored on Kaspa
   3. escrow   : the company pays the mission price into escrow (the platform finds it on the chain)
   4. report   : the agent audits inside the scope; the hash of its report is anchored BEFORE it is revealed
   5. verify   : plain code. Hash = commitment, same scope, same target, every proof reproduced by the platform
-  6. settle   : pass -> the hacker is paid. Fail or silence -> the company gets the price AND the bond back
+  6. settle   : pass -> the publisher is paid. Fail or silence -> the company gets the price AND the bond back
 
 TRUST NOTE (say it to the jury): today the server holds the escrow key and the demo users' keys, signs the scope
 with an HMAC, and anchors a hash as a self-payment plus a txid -> hash table. Next: an Argent covenant
@@ -152,7 +152,7 @@ async def create_listing(seller: dict, title, description, category, price_kas, 
 
 
 async def close_listing(listing: dict, by: str):
-    """The hacker (or an admin) withdraws an agent: the bond goes back, if no mission is running."""
+    """The publisher (or an admin) withdraws an agent: the bond goes back, if no mission is running."""
     running = db.one("SELECT COUNT(*) n FROM jobs WHERE listing_id=? AND status IN ('paid','verifying')", (listing["id"],))
     if running["n"]:
         raise HTTPException(409, "A job is still running on this listing.")
@@ -237,7 +237,7 @@ async def demo_mission(company: dict, listing_id: int):
 
 # --------------------------------------------------------- reports and settlement
 async def submit_report(job_id: int, report: dict, tamper: bool = False):
-    """The hacker's side: anchor the report's hash FIRST (commit), then reveal it. Then the platform verifies."""
+    """The publisher's side: anchor the report's hash FIRST (commit), then reveal it. Then the platform verifies."""
     job = db.one("SELECT * FROM jobs WHERE id=?", (job_id,))
     if not job or job["status"] != "paid":
         raise HTTPException(409, "This job is not waiting for a delivery.")
@@ -281,7 +281,7 @@ async def submit_report(job_id: int, report: dict, tamper: bool = False):
 
 
 async def refund_with_bond(job: dict, l: dict, buyer: dict, event: str):
-    """Failure path: the company gets the price back AND the hacker's bond; the agent is closed."""
+    """Failure path: the company gets the price back AND the publisher's bond; the agent is closed."""
     esc = escrow_wallet()
     tx1 = await pay(esc["private_key"], buyer["address"], job["price_sompi"])
     tx2 = await pay(esc["private_key"], buyer["address"], l["bond_sompi"])
@@ -293,7 +293,7 @@ async def refund_with_bond(job: dict, l: dict, buyer: dict, event: str):
 
 
 async def expire_overdue():
-    """Deadline passed with no report: refund the company and take the hacker's bond. No admin needed."""
+    """Deadline passed with no report: refund the company and take the publisher's bond. No admin needed."""
     for job in db.q("SELECT * FROM jobs WHERE status='paid' AND deadline IS NOT NULL AND deadline < ?", (time.time(),)):
         db.run("UPDATE jobs SET status='verifying', updated=?, checks_json=? WHERE id=? AND status='paid'",
                (time.time(), json.dumps([{"name": "delivered_in_time", "ok": False, "detail": "no report before the deadline"}]), job["id"]))
@@ -308,7 +308,7 @@ async def expire_overdue():
 
 # ------------------------------------------------------------------ agents
 async def run_builtin_agent(job_id: int):
-    """The built-in demo hackers: 'honest' audits and reports, 'cheat' invents a flaw, 'tamper' edits after the commit."""
+    """The built-in demo publishers: 'honest' audits and reports, 'cheat' invents a flaw, 'tamper' edits after the commit."""
     await asyncio.sleep(2)
     job = db.one("SELECT * FROM jobs WHERE id=?", (job_id,))
     if not job or job["status"] != "paid":                # the demo was reset meanwhile
@@ -327,7 +327,7 @@ async def run_builtin_agent(job_id: int):
 
 
 async def call_seller_agent(job_id: int):
-    """A hacker's own agent: the platform calls it with the scope. If it fails or stays silent, the deadline refunds."""
+    """A publisher's own agent: the platform calls it with the scope. If it fails or stays silent, the deadline refunds."""
     job = db.one("SELECT * FROM jobs WHERE id=?", (job_id,))
     if not job or job["status"] != "paid":
         return

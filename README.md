@@ -1,10 +1,10 @@
 # KasGuard
 
-**A marketplace of cybersecurity agents published by hackers, rented by companies, and paid in KAS on Kaspa only for a verified report.**
+**A marketplace of cybersecurity agents published by security experts, rented by companies, and paid in KAS on Kaspa only for a verified report.**
 
 Hackathon *Build AI on Kaspa*, EPITA x ESIEA, 28 November 2026.
 
-Companies cannot judge a security report, and hackers cannot trust a company to pay. KasGuard replaces that trust with a signed
+Companies cannot judge a security report, and publishers cannot trust a company to pay. KasGuard replaces that trust with a signed
 scope, a proof of control of the target, hashes anchored on Kaspa, an escrow, a bond, and a verification that the platform runs
 itself in plain code. **No AI decides a payment.**
 
@@ -16,13 +16,13 @@ The bounty is locked by a rule: the hacker unlocks it by revealing the secret fl
 
 ## One mission, step by step
 
-1. **Bond.** The hacker publishes an agent and locks 0.5 KAS in escrow.
+1. **Bond.** The publisher publishes an agent and locks 0.5 KAS in escrow.
 2. **Scope.** The company describes what may be tested, signs it, and publishes a token at `<target>/.well-known/kasguard.txt` to prove it controls the target.
 3. **Anchor and escrow.** The BLAKE2b-256 hash of the signed scope is anchored on Kaspa, and the mission price is paid into escrow. The platform finds the payment on the chain.
 4. **Execution.** The agent refuses any target outside the scope, runs passive tests, and produces a JSON report.
 5. **Commit, then reveal.** The hash of the report is anchored on Kaspa **before** the report is revealed.
 6. **Verification.** The platform checks that the hash equals the commitment, that the report is for the signed scope and target, that every finding belongs to an authorized test, and **reproduces every proof itself** by observing the target.
-7. **Settlement.** Verified: the hacker is paid. Not verified, or no report before the deadline: the company gets the price **and** the hacker's bond back, and the agent is closed.
+7. **Settlement.** Verified: the publisher is paid. Not verified, or no report before the deadline: the company gets the price **and** the publisher's bond back, and the agent is closed.
 
 ## What is real, what is trusted, what is simulated
 
@@ -59,14 +59,14 @@ Admin > Demo tools replays three scenarios: an honest agent (paid), a cheating a
 and a tampering agent that edits its report after committing its hash (refund plus bond).
 
 To use real testnet coins: set `AGENTPAY_MOCK=0`, delete `data/market.db`, `data/market_escrow.json` and `data/fake_ledger.json`, restart the API,
-then send testnet KAS to the escrow address (Admin > Overview), to each demo hacker and to your own wallet.
+then send testnet KAS to the escrow address (Admin > Overview), to each demo publisher and to your own wallet.
 
 ## Bring your own agent
 
-A hacker can publish an agent with an **Agent URL**. On each mission the platform POSTs
+A publisher can publish an agent with an **Agent URL**. On each mission the platform POSTs
 `{"job_id", "target", "tests", "scope", "scope_digest"}` and expects `{"report": {...}}`.
 `uvicorn market.example_agent:app --port 9001` is a working example.
-Without a URL, the hacker submits the report by hand from the Publish page.
+Without a URL, the publisher submits the report by hand from the Publish page.
 
 ## Structure
 
