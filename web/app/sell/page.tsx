@@ -101,7 +101,7 @@ function Inner() {
   );
 }
 
-/** A hacker without an agent URL submits the report by hand. The platform anchors its hash, then verifies it. */
+/** A publisher without an agent URL submits the report by hand. The platform anchors its hash, then verifies it. */
 function ReportForm({ job, onDone }: { job: any; onDone: () => void }) {
   const { t } = useApp();
   const left = useCountdown(job.deadline, true);
