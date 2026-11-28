@@ -1,0 +1,12 @@
+demo_output.json
+__pycache__/
+.pytest_cache/
+.env
+*.env
+.venv/
+venv/
+.idea/
+*.key
+wallets*.json
+data/
+CLAUDE_CODE_PROMPT.md

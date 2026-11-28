@@ -1,0 +1,38 @@
+// BROUILLON NON COMPILÉ — escrow KasGuard en Argent (prochaine étape).
+// Forme reprise du compteur de la présentation (state / actor / entry / require / become).
+// Les primitives marquées "À VÉRIFIER" doivent être confirmées dans Kaspa Docs > Argent
+// ou auprès de Romain (#help-desk) avant d'annoncer quoi que ce soit au jury.
+
+state EscrowState {
+    int bounty;          // prime en sompi
+    int bond;            // caution du vendeur en sompi
+    int deadline;        // DAA score limite (À VÉRIFIER : source de temps disponible)
+    int commit;          // hash du rapport engagé par le vendeur (0 = pas encore)
+}
+
+actor Escrow owns EscrowState {
+
+    // Le vendeur engage le hash de son rapport avant de le révéler.
+    entry commit_report(int report_hash) emits next: Escrow {
+        require(commit == 0);
+        require(next.value == self.value);                 // les fonds restent bloqués
+        become next <- Escrow({ bounty: bounty, bond: bond, deadline: deadline, commit: report_hash });
+    }
+
+    // La plateforme (puis un vérificateur indépendant) atteste le rapport.
+    // Règle : paiement seulement si le hash révélé == commit ET attestation signée.
+    entry release(int revealed_hash) {
+        require(commit != 0);
+        require(revealed_hash == commit);
+        // À VÉRIFIER : vérification de signature du vérificateur + sortie vers l'adresse du vendeur
+        //              d'un montant >= bounty + bond.
+    }
+
+    // Délai dépassé ou rapport rejeté : remboursement du client + caution.
+    entry refund() {
+        // À VÉRIFIER : condition de temps (deadline) OU attestation de rejet signée,
+        //              et sortie vers l'adresse du client d'un montant >= bounty + bond.
+    }
+}
+
+app KasGuard { actor Escrow; }
